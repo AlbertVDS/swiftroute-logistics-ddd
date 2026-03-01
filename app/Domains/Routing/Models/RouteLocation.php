@@ -19,4 +19,20 @@ class RouteLocation extends Model
     {
         return $this->belongsTo(Route::class);
     }
+
+    /**
+     * Get calculations where this location is the starting point
+     */
+    public function calculationsFrom()
+    {
+        return $this->hasMany(RouteCalculation::class, 'route_location_1', 'id');
+    }
+
+    /**
+     * Get calculations where this location is the ending point
+     */
+    public function calculationsTo()
+    {
+        return $this->hasMany(RouteCalculation::class, 'route_location_2', 'id');
+    }
 }
