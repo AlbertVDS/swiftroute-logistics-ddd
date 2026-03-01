@@ -15,7 +15,10 @@ class RouteForm
     {
         return $schema
             ->components([
-                Select::make('vehicle_id')->label('Vehicle')->relationship('vehicle', 'license_plate')->searchable(),
+                Select::make('vehicle_id')->label('Vehicle')
+                ->relationship('vehicle', 'license_plate')
+                    ->preload()
+                ->relationship('vehicle', 'license_plate')->searchable(),
                 Select::make('driver_id')->label('Driver')->relationship('driver', 'full_name')->searchable(),
                 Select::make('status')
                     ->options(RouteStatus::class)
